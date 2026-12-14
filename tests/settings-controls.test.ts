@@ -73,10 +73,12 @@ test('settings sections and export actions keep a stable editorial arrangement',
  assert.match(handwritingCss,/\.ts-handwriting-export-actions \.mod-cta\{[^}]*order:\s*1/);
  assert.match(collectionCss,/\.ts-collection-export-actions>\.mod-cta\{[^}]*order:\s*1/);
 });
-test('legacy settings rows retain six native palette options without a gallery or new material controls',()=>{
+test('Pine toggle defaults on in both languages and preserves the six palettes',()=>{
  for(const language of ['zh-CN','en'] as const){
   const {el}=settingsPage('general',language),interactive=allRows(el).filter(item=>item.dropdown||item.toggle||item.buttons.length);
-  assert.deepEqual(interactive.map(item=>item.settingEl.dataset.settingKey),['interfacePalette','interfaceMode','accent','density']);
+  assert.deepEqual(interactive.map(item=>item.settingEl.dataset.settingKey),['pineAppearance','interfacePalette','interfaceMode','accent','density']);
+  assert.equal(interactive[0].toggle?.value,true);
+  assert.equal(interactive[0].name,language==='en'?'Pine appearance':'松墨外观');
   for(const key of ['interfaceStyle','surfaceStyle','glassEffects'])assert.equal(interactive.some(item=>item.settingEl.dataset.settingKey===key),false,`${key} must not be offered`);
   assert.deepEqual(Object.keys(allRows(el).find(item=>item.settingEl.dataset.settingKey==='interfacePalette')!.dropdown!.options),[...interfacePaletteIds]);
   assert.equal(allRows(el).find(item=>item.settingEl.dataset.settingKey==='accent')!.dropdown!.value,'rose');

@@ -76,3 +76,21 @@ test('dialog chrome ignores retired soft/glass switches while preserving accent 
 });
 
 test('palette mode and surface changes synchronize every registered document after persistence',()=>{const a=documentFixture(),b=documentFixture(),c=documentFixture(),styles=new InterfaceStyleDocuments({interfacePalette:'neutral',interfaceMode:'light',accent:'palette'});const first=styles.register(a.doc)!,second=styles.register(b.doc)!,before=first.textContent;styles.update({interfacePalette:'nord',interfaceMode:'dark',surfaceStyle:'soft',accent:'palette'});assert.notEqual(first.textContent,before);assert.equal(first.textContent,second.textContent);assert.equal(first.dataset.interfacePalette,'nord');assert.equal(second.dataset.interfaceMode,'dark');const third=styles.register(c.doc)!;assert.equal(third.textContent,first.textContent);const writes=a.writes;styles.update({interfacePalette:'nord',interfaceMode:'dark',surfaceStyle:'soft',accent:'palette'});assert.equal(a.writes,writes);styles.dispose();assert.equal(a.attached.size+b.attached.size+c.attached.size,0);});
+
+test('Pine stays inside ThoughtSpace, follows window settings and can be removed without leaving a second sheet',()=>{
+ const a=documentFixture(), b=documentFixture(), c=documentFixture(), styles=new InterfaceStyleDocuments();
+ const first=styles.register(a.doc)!, second=styles.register(b.doc)!;
+ assert.match(first.textContent!,/@scope [^\n]+ to \(\.ts-calendar-plugin\)/);
+ assert.match(first.textContent!,/--yp-accent: var\(--ts-accent/);
+ const before=first.textContent;
+ styles.update({pineAppearance:false});
+ assert.doesNotMatch(first.textContent!,/--yp-/);
+ assert.equal(first.textContent,second.textContent);
+ const later=styles.register(c.doc)!;
+ assert.equal(later.textContent,first.textContent);
+ styles.update({pineAppearance:true});
+ for(const sheet of [first,second,later])assert.equal(sheet.textContent,before);
+ assert.equal(a.attached.size+b.attached.size+c.attached.size,3);
+ styles.dispose();
+ assert.equal(a.attached.size+b.attached.size+c.attached.size,0);
+});

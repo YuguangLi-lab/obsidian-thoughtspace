@@ -37,7 +37,7 @@ export function cleanPluginSettings(raw:unknown):ThoughtSpacePreferences {
   settingsLanguage:isOneOf(saved.settingsLanguage,['auto','zh-CN','en'])?saved.settingsLanguage:'auto',compactDuplicateCardTitles:saved.compactDuplicateCardTitles!==false,firstSessionDismissed:firstSessionDismissed(saved.firstSessionDismissed),choiceField:cleanChoiceField(saved.choiceField),
   layoutPresets:cleanLayoutPresets(saved.layoutPresets),database:cleanDatabasePreferences(saved.database),hub:cleanHubPreferences(saved.hub),favoriteBoards:cleanFavorites(saved.favoriteBoards)};
  try{Object.assign(out,validateFolders(typeof saved.cardFolder==='string'?saved.cardFolder:out.cardFolder,typeof saved.journalFolder==='string'?saved.journalFolder:out.journalFolder));}catch{/* Invalid folders never redirect automatic filing outside the configured vault paths. */}
- for(const key of ['autoFileCards','cleanupEmptyFolders','showMinimap','glassEffects','imageHostEnabled','noteMarkdownToolbar','boardSearchEnabled','nativeBookmarksMigrated'] as const)if(typeof saved[key]==='boolean')out[key]=saved[key];
+ for(const key of ['autoFileCards','cleanupEmptyFolders','showMinimap','pineAppearance','glassEffects','imageHostEnabled','noteMarkdownToolbar','boardSearchEnabled','nativeBookmarksMigrated'] as const)if(typeof saved[key]==='boolean')out[key]=saved[key];
  // Older appearance selections migrate without changing authored canvas settings.
  out.interfaceStyle='paper';out.interfacePalette=cleanInterfacePalette(saved.interfacePalette);out.interfaceMode=cleanInterfaceMode(saved.interfaceMode);
  if(isOneOf(saved.surfaceStyle,['soft','paper']))out.surfaceStyle=saved.surfaceStyle;

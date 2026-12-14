@@ -4,13 +4,29 @@
 
 [English](README.md) · **简体中文**
 
-**1.3.55 · Obsidian 1.13.7+ · MIT**
+**1.3.56 · Obsidian 1.13.7+ · MIT**
 
 **[完整中文教程](docs/USER-GUIDE.zh-CN.md) · [Complete English guide](docs/USER-GUIDE.md) · [安装与更新](#安装或更新) · [十分钟上手](docs/USER-GUIDE.zh-CN.md#quick-start) · [下载最新版 Release](https://github.com/YuguangLi-lab/obsidian-thoughtspace/releases/latest)**
 
 ---
 
-## 核心特性（已更新至 1.3.55）
+## 1.3.56 默认启用「松墨」
+
+**新安装和从旧版升级时都会默认开启松墨。** 它沿用已有配色、强调色和字体。正文和固定参考中的引文使用相同的强调线，卡片库中的选中项更醒目，白板工具栏与画布的分界也更清晰。
+
+![松墨浅色模式下并排对照正文与固定参考](docs/images/pine-reference-light.png)
+
+[查看松墨深色白板](docs/images/pine-board-dark.png)
+
+- 想沿用原来的样式，可在 **设置 → ThoughtSpace Whiteboard → 界面** 关闭 **松墨外观**。插件会保存这个选择，重启 Obsidian 后仍保持关闭。
+- 已使用外部 `ThoughtSpace-Pine` 片段的用户，请在升级前到 **设置 → 外观 → CSS 代码片段** 关闭它。内置松墨无需额外安装。
+
+[1.3.56 发布页](https://github.com/YuguangLi-lab/obsidian-thoughtspace/releases/tag/1.3.56) 另提供两个可选附件。
+
+- 解压 `ThoughtSpace-Pine.zip`，打开 `预览.html`，即可离线对照桌面版 Obsidian 的实机截图。截图来自 ThoughtSpace 1.3.55，展示启用片段前后的效果。压缩包还附有包含虚构笔记和白板的示例库。
+- 偏好 CSS 片段或仍在使用 ThoughtSpace 1.3.55 时，可选用 `ThoughtSpace-Pine.css`。在 1.3.56 上使用片段前，请先关闭插件内的 **松墨外观**。
+
+## 核心特性（已更新至 1.3.56）
 
 - **暖白纸面与低饱和炭灰视觉体系**：浅色采用柔和暖白 `#f8f5ef` 与无偏色矢量纸纹，深色采用低饱和炭灰层级（面板 `#18191b` / 页面 `#222326` / 浮层 `#323339`）；配备静默保存状态点、卡片悬停细微滚动条、底部阅读渐隐遮罩，并默认折叠与正文首行 H1 重复的卡片外壳标题。
 - **卡片库（列表 · 表格 · 响应式看板）**：从左侧功能区图标首项或侧栏「卡片」页一键打开。支持中文输入法友好的实时检索、单项可清除筛选胶囊、首列固定表格、带状态色点与分区折叠的多列响应式看板，支持直接点击状态/分类（`thoughtspace_choice`）标签快捷修改或跨状态泳道拖拽更新，并支持中英双语界面。

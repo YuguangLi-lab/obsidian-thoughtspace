@@ -129,3 +129,15 @@ test('active imported preferences remain strictly typed and validated instead of
  rejects('{"format":"thoughtspace-preferences","version":1,"preferences":{"zoomSpeed":1e999}}','invalid-value');
  assert.deepEqual(parseSettingsProfile(profile({zoomSpeed:.3,panSpeed:3,dragThreshold:2,defaultCardWidth:520,defaultTextSize:12,gridStep:64,previewLimit:20,detailZoom:.9,nudgeStep:1,fastNudge:100})),{zoomSpeed:.3,panSpeed:3,dragThreshold:2,defaultCardWidth:520,defaultTextSize:12,gridStep:64,previewLimit:20,detailZoom:.9,nudgeStep:1,fastNudge:100});
 });
+
+test('Pine defaults on for new and upgraded installations and respects an explicit opt-out',()=>{
+ for(const raw of [undefined, {}, {interfaceStyle:'glass'}, {pineAppearance:'false'}, {pineAppearance:0}])
+  assert.equal(cleanPluginSettings(raw).pineAppearance,true);
+ const saved=cleanPluginSettings({pineAppearance:false,accent:'rose',canvasBackground:'image'});
+ assert.equal(cleanPluginSettings(JSON.parse(JSON.stringify(saved))).pineAppearance,false);
+ assert.equal(parseSettingsProfile(exportSettingsProfile(saved)).pineAppearance,false);
+ assert.equal(Object.hasOwn(parseSettingsProfile(profile({accent:'blue'})),'pineAppearance'),false);
+ resetSettingsCategory(saved,'general');
+ assert.equal(saved.pineAppearance,true);
+ assert.equal(saved.canvasBackground,'image');
+});

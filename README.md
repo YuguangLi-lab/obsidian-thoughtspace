@@ -4,13 +4,29 @@ Collect research material, connect ideas, and shape long-form writing inside Obs
 
 **English** · [简体中文](README.zh-CN.md)
 
-**1.3.55 · Obsidian 1.13.7+ · MIT**
+**1.3.56 · Obsidian 1.13.7+ · MIT**
 
 **[Complete English guide](docs/USER-GUIDE.md) · [中文完整教程](docs/USER-GUIDE.zh-CN.md) · [Install or update](#install-or-update) · [Ten-minute start](docs/USER-GUIDE.md#quick-start) · [Latest release](https://github.com/YuguangLi-lab/obsidian-thoughtspace/releases/latest)**
 
 ---
 
-## Highlights (up to 1.3.55)
+## Pine is the default in 1.3.56
+
+**Pine turns on automatically for new installations and upgrades from earlier versions.** It uses your existing palette, accent color, and fonts. Quotes in your manuscript and pinned references share the same accent line. Selected cards stand out in the library, and the whiteboard toolbar has a clearer boundary.
+
+![Pine in light mode with the manuscript and pinned source side by side](docs/images/pine-reference-light.png)
+
+[View the whiteboard in dark mode](docs/images/pine-board-dark.png)
+
+- To return to the previous look, turn off **Pine appearance** in **Settings → ThoughtSpace Whiteboard → Interface**. ThoughtSpace remembers your choice when you reopen Obsidian.
+- If you already use the external `ThoughtSpace-Pine` snippet, turn it off in **Settings → Appearance → CSS snippets** before upgrading. Built-in Pine works on its own.
+
+The [1.3.56 release](https://github.com/YuguangLi-lab/obsidian-thoughtspace/releases/tag/1.3.56) offers two optional downloads.
+
+- Extract `ThoughtSpace-Pine.zip` and open `预览.html` to compare desktop Obsidian screenshots offline. The screenshots show ThoughtSpace 1.3.55 with the snippet on and off. The archive also includes a sample vault with fictional notes and boards.
+- Use `ThoughtSpace-Pine.css` if you still use ThoughtSpace 1.3.55 or prefer an Obsidian CSS snippet. In 1.3.56, turn off **Pine appearance** before enabling the snippet.
+
+## Highlights (up to 1.3.56)
 
 - **Unified Warm-Paper & Charcoal Visual System**: Calm `#f8f5ef` warm-white paper surfaces in light mode and low-saturation charcoal (`#18191b` / `#222326` / `#323339`) in dark mode, with vector paper grain, quiet save indicators, hover-reveal thin card scrollbars, and automatic duplicate H1 card-title compaction.
 - **Card Library (List · Table · Kanban)**: Browse vault cards with instant IME-safe search, multi-facet removable filter chips, sticky-column tables, collapsible responsive Kanban lanes with drag-and-drop status updates, and one-click status/category (`thoughtspace_choice`) chips. Supports both English and Chinese interfaces.

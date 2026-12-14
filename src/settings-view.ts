@@ -167,6 +167,7 @@ export class ThoughtSpaceSettings extends PluginSettingTab {
   // Legacy controls edit a local draft; serialize their differences with other settings writes.
   const persist=()=>{const changes:Partial<ThoughtSpacePreferences>={};for(const key of Object.keys(prefs) as (keyof ThoughtSpacePreferences)[])if(prefs[key]!==baseline[key])Object.assign(changes,{[key]:prefs[key]});baseline={...prefs};return this.patch(changes);};
   if(page==='general'){
+   this.toggle(el,'pineAppearance',['松墨外观','Pine appearance'],['为白板、脑图、写作台和卡片库应用松墨样式。关闭可恢复原有外观。','Apply Pine to boards, mind maps, writing and the card library. Turn it off to restore the original appearance.']);
    this.select(el,'interfacePalette',['整套配色','Color palette'],['选择界面配色，不改变白板纸张、收集背景或卡片颜色。','Changes interface colors, not canvas, collection backgrounds or card colors.'],Object.fromEntries(interfacePaletteIds.map(id=>[id,interfacePalettes[id].name])));
    this.select(el,'interfaceMode',['明暗模式','Light and dark'],['仅控制 ThoughtSpace 界面；可跟随 Obsidian。','Controls ThoughtSpace only; can follow Obsidian.'],{auto:['跟随 Obsidian','Follow Obsidian'],light:['浅色','Light'],dark:['深色','Dark']});
    this.select(el,'accent',['强调色','Accent color'],['影响按钮与导航，不改变卡片自己的配色。','Changes buttons and navigation, not individual card colors.'],{palette:['随配色','Use palette'],forest:['森林绿','Forest'],blue:['湖水蓝','Lake'],amber:['暖琥珀','Amber'],rose:['玫瑰色','Rose']});

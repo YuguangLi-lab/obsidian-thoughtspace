@@ -1,5 +1,23 @@
 # 更新记录
 
+## 1.3.56
+
+### 默认启用「松墨」外观
+
+- 新安装和从旧版升级时默认开启松墨。可在 **设置 → ThoughtSpace Whiteboard → 界面** 关闭 **松墨外观**，恢复原来的样式。插件会保存关闭状态。
+- 松墨沿用已有配色、强调色和字体。正文和固定参考中的引文使用相同的强调线。此次还调整了白板和脑图的工具栏，以及卡片库列表、表格与看板中的选中样式。
+- 如果已启用外部 `ThoughtSpace-Pine` 片段，请在升级前到 **设置 → 外观 → CSS 代码片段** 关闭它。内置松墨无需额外安装。
+- 可选附件 `ThoughtSpace-Pine.zip` 含示例库和 1.3.55 启用片段前后的桌面实机截图，可离线对照。偏好 CSS 片段或仍使用 1.3.55 时，可选用 `ThoughtSpace-Pine.css`。在 1.3.56 上使用片段前请先关闭内置松墨。
+- 1.3.56 在 macOS 的独立 Obsidian 测试库验证了旧配置升级、开关记忆、明暗模式和窄窗口。尚未在 iPad、手机及第三方主题上实测。
+
+### English
+
+- Pine is on by default for new installations and upgrades from earlier versions. To restore the previous look, turn off **Pine appearance** in **Settings → ThoughtSpace Whiteboard → Interface**. ThoughtSpace saves this choice.
+- Pine uses your existing palette, accent color, and fonts. Quotes in the manuscript and pinned references share the same accent line. Pine also restyles whiteboard and brain board toolbars and highlights selected cards across List, Table, and Kanban.
+- If you already use the external `ThoughtSpace-Pine` snippet, turn it off in **Settings → Appearance → CSS snippets** before upgrading. Built-in Pine needs no extra installation.
+- The optional `ThoughtSpace-Pine.zip` includes a sample vault and an offline comparison of desktop screenshots taken in ThoughtSpace 1.3.55 with the snippet on and off. Use `ThoughtSpace-Pine.css` if you prefer a snippet or still use 1.3.55. In 1.3.56, disable built-in Pine before enabling the snippet.
+- Desktop checks in an isolated Obsidian vault on macOS covered upgrades, the saved appearance preference, light and dark modes, and narrow panes. Testing on iPad, phones and third-party themes is still pending.
+
 ## 1.3.55
 
 ### 交互稳定性修复与 60–120fps 高刷流畅度优化

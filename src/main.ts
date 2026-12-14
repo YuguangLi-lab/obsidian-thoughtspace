@@ -1782,7 +1782,7 @@ export default class ThoughtSpace extends Plugin {
   }
   ensureInterfaceStyleDocument(doc:Document){return this.interfaceStyles?.register(doc);}
   async savePreferences() {
-    const appearance={interfaceStyle:this.settings.interfaceStyle,glassEffects:this.settings.glassEffects,interfacePalette:this.settings.interfacePalette,interfaceMode:this.settings.interfaceMode,surfaceStyle:this.settings.surfaceStyle,accent:this.settings.accent};
+    const appearance={pineAppearance:this.settings.pineAppearance,interfaceStyle:this.settings.interfaceStyle,glassEffects:this.settings.glassEffects,interfacePalette:this.settings.interfacePalette,interfaceMode:this.settings.interfaceMode,surfaceStyle:this.settings.surfaceStyle,accent:this.settings.accent};
     await this.saveData(this.settings);
     this.interfaceStyles?.update(appearance);
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW)) if (leaf.view instanceof BoardView) leaf.view.applyPreferences();

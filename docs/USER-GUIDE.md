@@ -4,7 +4,7 @@ In 1.3.36, node titles select without changing the center. Use the screen-space 
 
 [English](USER-GUIDE.md) · [中文完整教程](USER-GUIDE.zh-CN.md) · [Project home](../README.md)
 
-This guide covers **ThoughtSpace Whiteboard 1.3.36** for **Obsidian desktop 1.13.7 or newer**. Follow the *Urban cooling research* project below, then use the later sections as a reference. Settings support Chinese and English; most workspace controls currently use Chinese. Their exact Chinese names appear beside the English instructions so you can find them in menus or the command palette. Narrow panes may show icons instead of text; hover for the tooltip.
+This guide uses **ThoughtSpace Whiteboard 1.3.36** on **Obsidian desktop 1.13.7 or newer** as its starting point. The [appearance section](#appearance) also covers Pine in 1.3.56. Follow the *Urban cooling research* project below, then use the later sections as a reference. Settings support Chinese and English; most workspace controls currently use Chinese. Their exact Chinese names appear beside the English instructions so you can find them in menus or the command palette. Narrow panes may show icons instead of text; hover for the tooltip.
 
 ## Contents
 
@@ -465,7 +465,11 @@ Enable **自动保持模板布局** to maintain the selected tree's layout as to
 
 ## 10. Arrange and style a board
 
-The interface uses the original paper palette and solid panels throughout, including Collection and its dialogs. Light and dark mode follows Obsidian. Existing interface style selections migrate to paper; your canvas background, paper color, texture and authored object colors remain unchanged. Accent color and interface density are available under **Settings → ThoughtSpace Whiteboard → Interface**.
+In **Settings → ThoughtSpace Whiteboard → Interface**, you can adjust the palette, light and dark mode, accent color, and interface density.
+
+**Pine is on by default in 1.3.56 for new installations and upgrades from earlier versions.** If you already use the `ThoughtSpace-Pine` snippet, disable it in **Settings → Appearance → CSS snippets** before upgrading. The built-in style uses your current palette and fonts.
+
+Open the writing workspace and pin a reference to compare the quotation styling across the two panes. To restore the previous look, turn off **Pine appearance** in **Settings → ThoughtSpace Whiteboard → Interface**. Your choice stays in effect when you restart Obsidian.
 
 Alignment guides can show and snap equal gaps between neighboring cards on a shared row or column. Existing edge/center alignment takes priority; Alt temporarily bypasses drag snapping. Normal connection ports remain at least 30 screen pixels across at low zoom.
 

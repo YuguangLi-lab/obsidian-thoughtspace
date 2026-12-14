@@ -14,8 +14,9 @@ export interface AppearanceSettings extends PaperPreferences,BackgroundImagePref
   canvasBackground: 'dots' | 'grid' | 'plain' | 'paper' | 'image';
   showMinimap: boolean;
   glassEffects: boolean;
+  pineAppearance: boolean;
 }
-export const defaultAppearance: AppearanceSettings = { ...defaultPaperPreferences,...defaultBackgroundImagePreferences,interfaceStyle:'paper',interfacePalette:'paper',interfaceMode:'auto',surfaceStyle:'soft',readingSize:16,readingWidth:'standard',accent: 'forest', density: 'comfortable', canvasBackground: 'dots', showMinimap: true, glassEffects: true };
+export const defaultAppearance: AppearanceSettings = { ...defaultPaperPreferences,...defaultBackgroundImagePreferences,interfaceStyle:'paper',interfacePalette:'paper',interfaceMode:'auto',surfaceStyle:'soft',readingSize:16,readingWidth:'standard',accent: 'forest', density: 'comfortable', canvasBackground: 'dots', showMinimap: true, glassEffects: true, pineAppearance: true };
 export type LibraryScope = 'vault' | 'cards' | 'board';
 export type LibrarySort = 'updated' | 'title';
 export function libraryFiles<T extends {path: string; basename: string; stat: {mtime: number}}>(files: readonly T[], scope: LibraryScope, sort: LibrarySort, cardRoot: string, boardPaths: ReadonlySet<string>): T[] {
